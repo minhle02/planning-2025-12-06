@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dinner Invitation ❤️</title>
+    <style>
+        /* CSS RESET & CORE VARIABLES */
+        :root {
+            --primary: #ff4757;
+            --secondary: #2ed573;
+            --accent: #ffa502;
+            --dark: #2f3542;
+            --light: #ffffff;
+            --glass: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* Prevent scrollbars during animations */
+            color: var(--dark);
+        }
+
+        /* ANIMATED BACKGROUND */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* MAIN CARD CONTAINER */
+        .container {
+            position: relative;
+            width: 90%;
+            max-width: 400px;
+            z-index: 10;
+        }
+
+        /* GLASSMORPHISM CARD */
+        .card {
+            background: var(--glass);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            padding: 40px 25px;
+            text-align: center;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* TYPOGRAPHY */
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #f0f0f0;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        /* INFO BOXES */
+        .details {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .detail-item {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .detail-item:hover {
+            transform: scale(1.02);
+        }
+
+        .icon {
+            font-size: 1.5rem;
+            background: #fff;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .text-group {
+            text-align: left;
+        }
+
+        .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #888;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* CTA BUTTON */
+        .btn-yes {
+            background: var(--light);
+            color: var(--primary);
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+            background: #fff;
+        }
+
+        .btn-yes:active {
+            transform: scale(0.95);
+        }
+
+        /* SUCCESS STATE */
+        .hidden {
+            display: none;
+        }
+
+        .success-message {
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* CANVAS FOR CONFETTI */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* DECORATIVE BLOBS */
+        .blob {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .blob-1 { width: 200px; height: 200px; top: -50px; left: -50px; animation: moveBlob 8s infinite alternate; }
+        .blob-2 { width: 150px; height: 150px; bottom: -30px; right: -30px; animation: moveBlob 6s infinite alternate-reverse; }
+
+        @keyframes moveBlob {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 30px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Canvas for effects -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Background Blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="container">
+        <div class="card" id="main-card">
+            <h1>Hello Pồ iu! 💖</h1>
+            <p class="subtitle">Cùng ăn kỷ niệm 1.5 tháng quen nhau nèo</p>
+
+            <div class="details">
+                <!-- Date -->
+                <div class="detail-item">
+                    <div class="icon">📅</div>
+                    <div class="text-group">
+                        <div class="label">When</div>
+                        <div class="value">Dec 6th, 2025</div>
+                    </div>
+                </div>
+
+                <!-- Time -->
+                <div class="detail-item">
+                    <div class="icon">⏰</div>
+                    <div class="text-group">
+                        <div class="label">Time</div>
+                        <div class="value">19:00 (7:00 PM)</div>
+                    </div>
+                </div>
+
+                <!-- Location -->
+                <div class="detail-item">
+                    <div class="icon">🍲</div>
+                    <div class="text-group">
+                        <div class="label">Where</div>
+                        <div class="value">Lẩu Bò Triều Châu</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-yes" onclick="acceptInvitation()">
+                Yes, I'm In! 🥂
+            </button>
+        </div>
+
+        <!-- Hidden Success Card -->
+        <div class="card hidden success-message" id="success-card">
+            <h1>Yay! 🎉</h1>
+            <p class="subtitle" style="color: #fff; font-size: 1.2rem; margin-top: 10px;">
+                Can't wait to see you there!<br>
+                It's going to be amazing.
+            </p>
+            <div style="font-size: 4rem; margin-top: 20px;">💑</div>
+        </div>
+    </div>
+
+    <script>
+        // --- LOGIC ---
+
+        function acceptInvitation() {
+            const btn = document.querySelector('.btn-yes');
+            const mainCard = document.getElementById('main-card');
+            const successCard = document.getElementById('success-card');
+
+            // 1. Button Feedback
+            btn.innerHTML = "Processing Love... 💖";
+            
+            // 2. Trigger Confetti
+            fireConfetti();
+
+            // 3. Swap Cards after short delay
+            setTimeout(() => {
+                mainCard.classList.add('hidden');
+                successCard.classList.remove('hidden');
+                
+                // Continuous gentle confetti after acceptance
+                setInterval(() => {
+                    spawnSingleConfetti();
+                }, 300);
+            }, 600);
+        }
+
+        // --- CUSTOM CONFETTI ENGINE (No external libraries) ---
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        
+        // Resize canvas
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Particle Class
+        class Particle {
+            constructor(x, y, type) {
+                this.x = x;
+                this.y = y;
+                // Random velocities
+                this.vx = (Math.random() - 0.5) * 10;
+                this.vy = (Math.random() - 0.5) * 10 - 5; // Upward bias
+                this.gravity = 0.2;
+                this.friction = 0.96;
+                this.size = Math.random() * 8 + 4;
+                this.color = `hsl(${Math.random() * 360}, 100%, 60%)`;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = (Math.random() - 0.5) * 10;
+                this.type = type; // 'explode' or 'fall'
+                this.opacity = 1;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += this.gravity;
+                this.vx *= this.friction;
+                this.rotation += this.rotationSpeed;
+                this.opacity -= 0.008;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        function fireConfetti() {
+            // Create explosion from center
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+
+            for (let i = 0; i < 150; i++) {
+                particles.push(new Particle(centerX, centerY, 'explode'));
+            }
+            animate();
+        }
+
+        function spawnSingleConfetti() {
+            // Falling confetti from top
+            const x = Math.random() * window.innerWidth;
+            const p = new Particle(x, -20, 'fall');
+            p.vx = (Math.random() - 0.5) * 2;
+            p.vy = Math.random() * 2 + 2;
+            p.gravity = 0.05;
+            p.friction = 0.99;
+            p.opacity = 1; 
+            particles.push(p);
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Filter out invisible particles
+            particles = particles.filter(p => p.opacity > 0 && p.y < window.innerHeight + 50);
+
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        // Start animation loop immediately so it's ready
+        animate();
+
+    </script>
+</body>
+</html>
